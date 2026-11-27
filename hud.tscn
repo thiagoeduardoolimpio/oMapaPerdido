@@ -119,13 +119,20 @@ text = "0000"
 
 [node name="hp_container" type="HBoxContainer" parent="control/container" unique_id=696770284]
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="hp_icon" type="TextureRect" parent="control/container/hp_container"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_1xsix")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="hp_contador" type="Label" parent="control/container/hp_container" unique_id=1851525328]
 layout_mode = 2
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("4_a2258")
+theme_override_font_sizes/font_size = 34
 text = "0000"
-
-[node name="hp_icon" type="Sprite2D" parent="control/container/hp_container" unique_id=1661513495]
-position = Vector2(340, 16.000002)
-scale = Vector2(0.8095238, 0.75641024)
-texture = ExtResource("5_1xsix")
