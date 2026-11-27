@@ -554,7 +554,7 @@ sources/1 = SubResource("TileSetAtlasSource_5ckkb")
 
 [node name="mundo" type="Node2D" unique_id=86574684]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=754228475]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=754228475 groups=["jogador"]]
 position = Vector2(54, 299)
 script = ExtResource("1_6ba58")
 metadata/_edit_group_ = true

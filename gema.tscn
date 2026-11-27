@@ -241,7 +241,5 @@ sprite_frames = SubResource("SpriteFrames_32t5u")
 animation = &"idle_gemaAmarela"
 frame_progress = 0.6918387
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1309081277]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2081190856]
 shape = SubResource("CircleShape2D_k48bk")
