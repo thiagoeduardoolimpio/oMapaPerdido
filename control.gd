@@ -1,11 +1,16 @@
 extends Control
 
-@onready var contador_gemas = $container/gemas_container/contador as Label
-# Called when the node enters the scene tree for the first time.
+@onready var contador_gemas: Label = $container/gemas_container/gema_contador
+@onready var contador_vidas: Label = $container/hp_container/hp_contador
+
 func _ready() -> void:
-	contador_gemas = str("%04d" % Globals.gemas)
+	Globals.gemas_atualizadas.connect(atualizar_gemas)
+	Globals.vidas_atualizadas.connect(atualizar_vidas)
+	atualizar_gemas(Globals.gemas)
+	atualizar_vidas(Globals.vidas)
 
+func atualizar_gemas(total: int) -> void:
+	contador_gemas.text = "%04d" % total
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func atualizar_vidas(total: int) -> void:
+	contador_vidas.text = str(total)
