@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cppock8aldd8h" path="res://control.gd" id="1_8sq4i"]
 [ext_resource type="Texture2D" uid="uid://d3sf8lsww3pv3" path="res://assets/GUI/animated_items.png" id="1_64ctp"]
 [ext_resource type="FontFile" uid="uid://dr2saktt1vv7a" path="res://font/NicoFontPack-v1.0/Base Font Files/NicoPups/NicoPups-Monospaced.ttf" id="2_8sq4i"]
+[ext_resource type="FontFile" uid="uid://diilbp13gfm1d" path="res://font/NicoFontPack-v1.0/Base Font Files/NicoPups/NicoPups-Regular.otf" id="4_a2258"]
+[ext_resource type="Texture2D" uid="uid://dusuif5bcgww0" path="res://assets/GUI/UI_Indicator_Heart.png" id="5_1xsix"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_640wx"]
 atlas = ExtResource("1_64ctp")
@@ -84,6 +86,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 50
@@ -102,7 +108,7 @@ animation = &"ruby_animated"
 autoplay = "ruby_animated"
 frame_progress = 0.34092045
 
-[node name="contador" type="Label" parent="control/container/gemas_container" unique_id=401924379]
+[node name="gema_contador" type="Label" parent="control/container/gemas_container" unique_id=401924379]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -110,3 +116,16 @@ theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("2_8sq4i")
 theme_override_font_sizes/font_size = 34
 text = "0000"
+
+[node name="hp_container" type="HBoxContainer" parent="control/container" unique_id=696770284]
+layout_mode = 2
+
+[node name="hp_contador" type="Label" parent="control/container/hp_container" unique_id=1851525328]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_a2258")
+text = "0000"
+
+[node name="hp_icon" type="Sprite2D" parent="control/container/hp_container" unique_id=1661513495]
+position = Vector2(340, 16.000002)
+scale = Vector2(0.8095238, 0.75641024)
+texture = ExtResource("5_1xsix")
