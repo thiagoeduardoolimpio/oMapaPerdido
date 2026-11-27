@@ -14,4 +14,3 @@ func atualizar_gemas(total: int) -> void:
 
 func atualizar_vidas(total: int) -> void:
 	contador_vidas.text = str(total)
-
