@@ -1,0 +1,192 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/deco/assets_spritesheet_v2_free.png" id="1_leixl"]
+
+[sub_resource type="GDScript" id="GDScript_3nvi5"]
+script/source = "extends Node2D
+# Abre as passagens: remove os bloqueios das ilhas ligadas.
+const BLOQUEIOS := [
+	\"ilha_central/bloqueio_norte\", \"ilha_sul/bloqueio_sul\",
+	\"ilha_central/bloqueio_oeste\", \"ilha_leste/bloqueio_leste\",
+	\"ilha_central/bloqueio_leste\", \"ilha_oeste/bloqueio_oeste\",
+]
+
+func _ready() -> void:
+	for caminho in BLOQUEIOS:
+		var bloqueio := get_parent().get_node_or_null(caminho)
+		if bloqueio:
+			bloqueio.queue_free()
+		else:
+			push_warning(\"Bloqueio não encontrado: \" + caminho)
+"
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_cgoc1"]
+_data = PackedByteArray("AAADAAUAAAABAAAAjAAAADABAABWBAAAUklGRk4EAABXRUJQVlA4TEEEAAAvi8BLEL+gKJKk5nIEfjgAvQjGCJsAAJPM3RUCcJOA/olcFTWSpCzD7/j8qzo1lxUIJHHu73Gc5U4ImFZ3HpQzZgQJ0F8BKSKZQga0wMq8ILmNB1LSEWJ0Nf/4Vkwl0x7Lm16A5DaSIylqvPfu/z/dnZ7M6qyM6J7dS0T/JUiSJLdNli8eQGAFGJg3vJxKKYufTqdSLjRZK329VClue4KKWx6rTu09PyplbcbBW2mdx7s1xwtnpX0BCP4r+k0A0rUoqcD/GCuz4LeFsmq2WZ4d8d/v+5kRVMXIfibPaLKfyfUmNMW40aTXkaZQm26jQmzeD2yTEoDUAIRrFAnv4iUScg0EXy/pv0Irw46Gw5ImLfTOTVea9NrSlMjcSJbon0v2F3O7PAC03DQAgHDtGyL5qrp4B1uPHWk3pUmLv5e56asEoM/DjH5Wmf8khua5qfakuceiUnGj2KObLmszjmnFW2mdxzsSzkp7YpiZ4nBMK5pxbNaK9fwjYkXCW2nEPbb1/rqHnOJ+DyA1AL7+s4p7TSSfVUSi6Ls0pUmvCU0xrjRp8WXc17qPVBXMsacJAKkBCJe0Vj6nJnbdk9mAcaSZN2vh/2BuutGk15Gm7DZGebjL2WhB/wLAMXMARqH2Owm4yvVgvMcOiSVNWvy9zE0KFbfKm3i2z9xy6T5nsliblVI5HzS3sQLgrbTO492nJkVyVsrFnxWC5f2+9XaczDsdfcw4phVnpR4nDpH3e4aZyVf/TL7SZM8HGm1p4jW3EkXyCwCpAYiWbT/DoOIqT7Op/bYMIjbTb0qTXhOaYtxp0utM0+h3+C0PAIHLNQsDgIJdLk3KKPg0NDtE0dKm344mLfTOTTea9DrS9FUC4Nh0ygNAtO7CZTkeOaVrU3U26Y2+HRW3JUHFTZe1WSkMM5O30jqPd78uBDkrFWpPkGorI8msA83BrJQ9gIrVZQLAWanHqV5QYbz7fQC/5OqfyftmxZ81ez4QqW2DZkaTXhOaYlxo0mKYd+Q+RRuqfhpXHM5KAbf8LwLmg9YARIqdVYbCwO7oX2FuutOk15mmoXH4rNchMTh0IgSg3jlDAKLV/6SHio4dfZd2NGnxNzU3VYwDktiDCvc99nA4HFgUtzOAKuc0nwEobr31KL+1GQdvpXUe79YcO3VW+vXhmFaEMiuFYWZyVupxuxHk3e/VqH8mH2my5wO9Nh+NBgCOmQOQ2cYoq421MGr+ujbxm+feEYXxdY9d0qTXhKYYV5r02tL0VQIQaN4pFgAF3geYQOcnHt3cqkr026l8vTua0qSF3rnpTpNeZ5oyOvw2mNp1MMoFQGoAGmh+YhgZ5yCpZheElq+MbDuaFCpuFDOTWx8XgvpZm3HwVlrn8e7XniBnpSPSqhsjAKkBaKjH6UnLqtLKLAdnpR636s9TfRh3v++/WU71z+Q9TeYz2UmXGU16TWgyvQAA")
+size_override = Vector2(140, 304)
+keep_compressed_buffer = true
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_thjop"]
+a = Vector2(1280, -400)
+b = Vector2(1280, -112)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_cksla"]
+a = Vector2(1408, -400)
+b = Vector2(1408, -112)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_nmksn"]
+_data = PackedByteArray("AAADAAUAAAABAAAAMAEAAIwAAABsAwAAUklGRmQDAABXRUJQVlA4TFgDAAAvL8EiEL+gKJKk5nIEfjgAvQjGCJsAAJPM3RUCcJOA/olcFTWSpCzD7/j8qzo1lxUIJHHu73Gc5U4ImFZ3HpQzZgQJ0F8BKSKZQga0wMq8ILmNB1LSEWJ0Nf/4Vkwl0x7Lm16QYNtu3DbIAIcBTMrI6P0vtaYAC+IAqz09Ef135LaRI9G3jXZvfMP1+qTm6plpF46XW4H3VZ58M+3ClZ8qbmZf+HLRXTwz7cLxcjrpTp6ZduGIUX56HM298I5/DqZd+Pjy/a07P39+spaXlzt6fH0t6+ikyvn8/P0tWs7nW08tb2/VDp25a2tvXf6T19fnj49cp+5h71z10BnnaPe0d+hLq10ho8SfEn9K/Cnxp8SdtjRqVucCANW5rAGAAQAMAFDvsnvbPeye23dt6W2cIwDU7B52z+27fXcdY8zvKdeLDeJ38fZd23tr35POFy9E9+723LU7ot4QHZ3+5J8tqw42xJjQd9+PaEqWJbSIHg6lBFe1a6JS8oHYE8Tj1LpnRDG3BbErOGAiAUY0WkT3qXcNGI9dnV2VMhk5+2A++izL2CG2DbF5+PeF801EvLG7lALrzt2I01HK5JQSbsztIfJF9PAoI0IbMffmtut+pcSbSD/Wu1rD3KFSIinnvTH3TwYgpc6UYkN0JGIQsawOLrpEdrY0rpTBIepSSt26fSbp4XHreYDq9m7VMTcopegg8ka0o5T2wTxYOc/GskyGSMuWJbjqz1gp8aL39pBS6kcpg2L3dmL3VF83dzmPBOLBBUcn5/G4xYY4EYgjlAeHqGkiAcEHA2ZnpTRBxF3Og1fKxIiMAXOb1N0jx9yCnMdqWXbH3DvEkRB5eKQ0RYjHilL6k1I/UuqCSFOIDj45dyCl2WN+PBGNC9FWOUcXoo/ijnlvOTeFKHRS8oa4B5malGIkpbCoV22Wsyfmnq139iXnyKh3RRtzm5ZltHIOJQAwAIABAAwAULN72z3sntt3beltAICa3cPuuX33ll0GADi+NHexyKQu1noontQ40ws70ws70ws7sgs705cGza3A+ypPvpl24cpPFTezL3y56C6emXbheDmddCfPTLtwxCg/PY7mXnjHPwfTLnx8uV51V89Mu3DIqPn1zYQLB8wqv1HK/ygcYbkC")
+size_override = Vector2(304, 140)
+keep_compressed_buffer = true
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2qppe"]
+a = Vector2(2800, 896)
+b = Vector2(3088, 896)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8gk7a"]
+a = Vector2(2800, 1024)
+b = Vector2(3088, 1024)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_15lit"]
+_data = PackedByteArray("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")
+size_override = Vector2(304, 184)
+keep_compressed_buffer = true
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_vmiqu"]
+a = Vector2(-400, 896)
+b = Vector2(-112, 896)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_o37fy"]
+a = Vector2(-400, 1024)
+b = Vector2(-112, 1024)
+
+[node name="ligacoes" type="Node2D" unique_id=1941018244]
+y_sort_enabled = true
+script = SubResource("GDScript_3nvi5")
+
+[node name="mar_fundo" type="Polygon2D" parent="." unique_id=1632147109]
+z_index = -25
+color = Color(0.1254902, 0.8392157, 0.78039217, 1)
+polygon = PackedVector2Array(-5000, -4200, 7800, -4200, 7800, 4200, -5000, 4200)
+
+[node name="ponte_norte" type="Sprite2D" parent="." unique_id=267910322]
+z_index = -3
+position = Vector2(1338, -256)
+texture = SubResource("PortableCompressedTexture2D_cgoc1")
+
+[node name="colisao_ponte_norte" type="StaticBody2D" parent="." unique_id=1909600911]
+
+[node name="lateral_1" type="CollisionShape2D" parent="colisao_ponte_norte" unique_id=1100629579]
+shape = SubResource("SegmentShape2D_thjop")
+
+[node name="lateral_2" type="CollisionShape2D" parent="colisao_ponte_norte" unique_id=1653671874]
+shape = SubResource("SegmentShape2D_cksla")
+
+[node name="ponte_leste" type="Sprite2D" parent="." unique_id=1804357980]
+z_index = -3
+position = Vector2(2944, 966)
+texture = SubResource("PortableCompressedTexture2D_nmksn")
+
+[node name="colisao_ponte_leste" type="StaticBody2D" parent="." unique_id=1656703480]
+
+[node name="lateral_1" type="CollisionShape2D" parent="colisao_ponte_leste" unique_id=903788706]
+shape = SubResource("SegmentShape2D_2qppe")
+
+[node name="lateral_2" type="CollisionShape2D" parent="colisao_ponte_leste" unique_id=782928896]
+shape = SubResource("SegmentShape2D_8gk7a")
+
+[node name="passagem_rasa" type="Sprite2D" parent="." unique_id=1844856493]
+z_index = -3
+position = Vector2(-256, 960)
+texture = SubResource("PortableCompressedTexture2D_15lit")
+
+[node name="colisao_passagem" type="StaticBody2D" parent="." unique_id=1504928834]
+
+[node name="lateral_1" type="CollisionShape2D" parent="colisao_passagem" unique_id=463388774]
+shape = SubResource("SegmentShape2D_vmiqu")
+
+[node name="lateral_2" type="CollisionShape2D" parent="colisao_passagem" unique_id=38788975]
+shape = SubResource("SegmentShape2D_o37fy")
+
+[node name="pedra_1" type="Sprite2D" parent="." unique_id=739147365]
+position = Vector2(-362, 874)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_2" type="Sprite2D" parent="." unique_id=112173945]
+position = Vector2(-318, 858)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -7.5)
+region_enabled = true
+region_rect = Rect2(45, 206, 19, 15)
+
+[node name="pedra_3" type="Sprite2D" parent="." unique_id=944011593]
+position = Vector2(-262, 882)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_4" type="Sprite2D" parent="." unique_id=644259643]
+position = Vector2(-190, 866)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -7.5)
+region_enabled = true
+region_rect = Rect2(45, 206, 19, 15)
+
+[node name="pedra_5" type="Sprite2D" parent="." unique_id=1499336152]
+position = Vector2(-152, 886)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_6" type="Sprite2D" parent="." unique_id=52462265]
+position = Vector2(-344, 1066)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -7.5)
+region_enabled = true
+region_rect = Rect2(45, 206, 19, 15)
+
+[node name="pedra_7" type="Sprite2D" parent="." unique_id=1591116362]
+position = Vector2(-296, 1060)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_8" type="Sprite2D" parent="." unique_id=114130172]
+position = Vector2(-226, 1074)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -7.5)
+region_enabled = true
+region_rect = Rect2(45, 206, 19, 15)
+
+[node name="pedra_9" type="Sprite2D" parent="." unique_id=1909319801]
+position = Vector2(-176, 1058)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_10" type="Sprite2D" parent="." unique_id=488218209]
+position = Vector2(-140, 1076)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -7.5)
+region_enabled = true
+region_rect = Rect2(45, 206, 19, 15)
+
+[node name="pedra_11" type="Sprite2D" parent="." unique_id=1548623119]
+position = Vector2(-246, 826)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
+
+[node name="pedra_12" type="Sprite2D" parent="." unique_id=1038557543]
+position = Vector2(-278, 1112)
+texture = ExtResource("1_leixl")
+offset = Vector2(0, -13)
+region_enabled = true
+region_rect = Rect2(3, 198, 31, 26)
