@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://ilha_sul.tscn" id="8_pij3u"]
 [ext_resource type="PackedScene" path="res://ilha_oeste.tscn" id="9_0oi55"]
 [ext_resource type="PackedScene" path="res://ligacoes.tscn" id="10_pij3u"]
+[ext_resource type="PackedScene" path="res://cavernas.tscn" id="11_0oi55"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32t5u"]
 size = Vector2(21, 42)
@@ -225,3 +226,5 @@ position = Vector2(128, -2112)
 position = Vector2(3328, 288)
 
 [node name="ligacoes" parent="." unique_id=1941018244 instance=ExtResource("10_pij3u")]
+
+[node name="cavernas" parent="." unique_id=1326782694 instance=ExtResource("11_0oi55")]
