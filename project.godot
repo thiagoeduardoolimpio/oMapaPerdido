@@ -20,6 +20,7 @@ Globals="*uid://c7k0osc7sbv6g"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
