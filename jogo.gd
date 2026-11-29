@@ -46,6 +46,17 @@ func _ready() -> void:
 		push_warning("Nó 'geodos' não encontrado no mundo.")
 
 	Globals.gemas_atualizadas.connect(_ao_ganhar_gema)
+	baixar_plantas()
+
+# plantas sem colisão ficam no chão, para o jogador passar por cima
+func baixar_plantas() -> void:
+	for nome in ["ilha_central", "ilha_sul", "ilha_leste", "ilha_oeste"]:
+		var objetos := get_parent().get_node_or_null(nome + "/objetos")
+		if objetos == null:
+			continue
+		for objeto in objetos.get_children():
+			if not objeto is StaticBody2D:
+				objeto.z_index = -2
 
 func _process(delta: float) -> void:
 	if protecao > 0.0:
