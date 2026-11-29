@@ -3,6 +3,7 @@ extends Node2D
 
 const Orc := preload("res://orc.gd")
 const Portal := preload("res://portal.gd")
+const Guia := preload("res://guia.gd")
 
 # ---- ajustes de dificuldade ----
 const CHANCE_ORC := 0.15
@@ -16,8 +17,10 @@ const PENALIDADE_MORTE := 50
 const POSICAO_PORTAL := Vector2(1344, 960)
 
 var jogador: CharacterBody2D
+var guia: CanvasLayer
 var portal: Area2D
 var orcs: Array = []
+var cavernas_visitadas := {}
 var protecao := 0.0
 var morrendo := false
 var venceu := false
@@ -25,6 +28,10 @@ var venceu := false
 func _ready() -> void:
 	y_sort_enabled = true
 	jogador = get_tree().get_first_node_in_group("jogador")
+
+	guia = Guia.new()
+	guia.jogador = jogador
+	add_child(guia)
 
 	portal = Portal.new()
 	add_child(portal)
@@ -47,6 +54,22 @@ func _process(delta: float) -> void:
 		jogador.modulate.a = 0.45 if int(protecao * 10.0) % 2 == 0 else 1.0
 		if protecao <= 0.0:
 			jogador.modulate.a = 1.0
+	avisar_primeira_visita()
+
+func caverna_atual(posicao: Vector2) -> String:
+	var cavernas := get_parent().get_node_or_null("cavernas")
+	if cavernas == null or posicao.y < 6000.0:
+		return ""
+	for caverna in cavernas.get_children():
+		if caverna is Node2D and Rect2(caverna.global_position, Vector2(1664, 1216)).has_point(posicao):
+			return caverna.name
+	return ""
+
+func avisar_primeira_visita() -> void:
+	var nome := caverna_atual(jogador.global_position)
+	if nome != "" and not cavernas_visitadas.has(nome):
+		cavernas_visitadas[nome] = true
+		guia.avisar("Procure a gema: chegue perto de um geodo e aperte E.", 4.0)
 
 func _ao_quebrar_geodo(posicao: Vector2, nome_caverna: String) -> void:
 	orcs = orcs.filter(func(o): return is_instance_valid(o))
@@ -62,7 +85,7 @@ func criar_orc(posicao: Vector2, nome_caverna: String) -> CharacterBody2D:
 	orc.acertou.connect(causar_dano.bind(DANO_ORC))
 	add_child(orc)
 	orcs.append(orc)
-	avisar("Um orc saiu do geodo! Fuja!", 2.0)
+	guia.avisar("Um orc saiu do geodo! Fuja!", 2.0)
 	return orc
 
 func causar_dano(dano: float) -> void:
@@ -84,7 +107,7 @@ func morrer() -> void:
 	Globals.mortes += 1
 	Globals.somar_pontos(-PENALIDADE_MORTE)
 	jogador.set_physics_process(false)
-	avisar("Você desmaiou! -%d pontos" % PENALIDADE_MORTE, 3.0)
+	guia.avisar("Você desmaiou! -%d pontos" % PENALIDADE_MORTE, 3.0)
 
 	var camada := CanvasLayer.new()
 	camada.layer = 4
@@ -116,19 +139,16 @@ func morrer() -> void:
 func _ao_ganhar_gema(total: int) -> void:
 	if total >= Globals.TOTAL_GEMAS:
 		portal.ativar()
-		avisar("As 4 gemas são suas! O portal da ilha central acendeu.", 5.0)
+		guia.avisar("As 4 gemas são suas! O portal da ilha central acendeu.", 5.0)
 	else:
-		avisar("Gema encontrada! Agora explore outra caverna.", 4.0)
+		guia.avisar("Gema encontrada! Agora explore outra caverna.", 4.0)
 
 func _ao_entrar_no_portal(corpo: Node2D) -> void:
 	if venceu or not corpo.is_in_group("jogador"):
 		return
 	if Globals.gemas < Globals.TOTAL_GEMAS:
-		avisar("O portal está apagado. Faltam %d gemas." % (Globals.TOTAL_GEMAS - Globals.gemas))
+		guia.avisar("O portal está apagado. Faltam %d gemas." % (Globals.TOTAL_GEMAS - Globals.gemas))
 		return
 	venceu = true
 	jogador.set_physics_process(false)
 	get_tree().change_scene_to_file.call_deferred("res://vitoria.tscn")
-
-func avisar(mensagem: String, _duracao := 3.0) -> void:
-	print(mensagem)
