@@ -30,8 +30,8 @@ func criar_contador_pontos() -> void:
 func atualizar_gemas(total: int) -> void:
 	contador_gemas.text = "%04d" % total
 
-func atualizar_vidas(total: int) -> void:
-	contador_vidas.text = str(total)
+func atualizar_vidas(total: float) -> void:
+	contador_vidas.text = "%.1f" % total
 
 func atualizar_pontos(total: int) -> void:
 	contador_pontos.text = "PONTOS %04d" % total

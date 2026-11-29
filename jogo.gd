@@ -7,6 +7,10 @@ const Portal := preload("res://portal.gd")
 # ---- ajustes de dificuldade ----
 const CHANCE_ORC := 0.15
 const MAX_ORCS_POR_CAVERNA := 3
+const DANO_ORC := 0.5
+const PROTECAO_APOS_DANO := 1.0
+const PROTECAO_APOS_RENASCER := 2.0
+const PENALIDADE_MORTE := 50
 
 # ---- posições na ilha central ----
 const POSICAO_PORTAL := Vector2(1344, 960)
@@ -14,6 +18,8 @@ const POSICAO_PORTAL := Vector2(1344, 960)
 var jogador: CharacterBody2D
 var portal: Area2D
 var orcs: Array = []
+var protecao := 0.0
+var morrendo := false
 var venceu := false
 
 func _ready() -> void:
@@ -34,6 +40,14 @@ func _ready() -> void:
 
 	Globals.gemas_atualizadas.connect(_ao_ganhar_gema)
 
+func _process(delta: float) -> void:
+	if protecao > 0.0:
+		protecao -= delta
+		# pisca enquanto está protegido
+		jogador.modulate.a = 0.45 if int(protecao * 10.0) % 2 == 0 else 1.0
+		if protecao <= 0.0:
+			jogador.modulate.a = 1.0
+
 func _ao_quebrar_geodo(posicao: Vector2, nome_caverna: String) -> void:
 	orcs = orcs.filter(func(o): return is_instance_valid(o))
 	var nesta_caverna := orcs.filter(func(o): return o.get_meta("caverna") == nome_caverna)
@@ -45,10 +59,59 @@ func criar_orc(posicao: Vector2, nome_caverna: String) -> CharacterBody2D:
 	orc.jogador = jogador
 	orc.set_meta("caverna", nome_caverna)
 	orc.position = to_local(posicao)
+	orc.acertou.connect(causar_dano.bind(DANO_ORC))
 	add_child(orc)
 	orcs.append(orc)
 	avisar("Um orc saiu do geodo! Fuja!", 2.0)
 	return orc
+
+func causar_dano(dano: float) -> void:
+	if protecao > 0.0 or morrendo or venceu or not jogador.is_physics_processing():
+		return
+	protecao = PROTECAO_APOS_DANO
+	Globals.alterar_vidas(-dano)
+	piscar_vermelho()
+	if Globals.vidas <= 0.0:
+		morrer()
+
+func piscar_vermelho() -> void:
+	var sprite := jogador.get_node("AnimatedSprite2D")
+	sprite.modulate = Color(1, 0.25, 0.25)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.4)
+
+func morrer() -> void:
+	morrendo = true
+	Globals.mortes += 1
+	Globals.somar_pontos(-PENALIDADE_MORTE)
+	jogador.set_physics_process(false)
+	avisar("Você desmaiou! -%d pontos" % PENALIDADE_MORTE, 3.0)
+
+	var camada := CanvasLayer.new()
+	camada.layer = 4
+	add_child(camada)
+	var cortina := ColorRect.new()
+	cortina.color = Color.BLACK
+	cortina.modulate.a = 0.0
+	camada.add_child(cortina)
+	cortina.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	await create_tween().tween_property(cortina, "modulate:a", 1.0, 0.8).finished
+	await get_tree().create_timer(0.8).timeout
+
+	for orc in orcs:
+		if is_instance_valid(orc):
+			orc.queue_free()
+	orcs.clear()
+	var inicio: Node2D = get_parent().get_node("ilha_central/spawn_jogador")
+	jogador.global_position = inicio.global_position
+	jogador.get_node("Camera2D").reset_smoothing()
+	Globals.alterar_vidas(Globals.VIDA_MAXIMA)
+	await get_tree().physics_frame
+
+	await create_tween().tween_property(cortina, "modulate:a", 0.0, 0.6).finished
+	camada.queue_free()
+	protecao = PROTECAO_APOS_RENASCER
+	morrendo = false
+	jogador.set_physics_process(true)
 
 func _ao_ganhar_gema(total: int) -> void:
 	if total >= Globals.TOTAL_GEMAS:

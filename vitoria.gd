@@ -5,6 +5,7 @@ func _ready() -> void:
 	texto("VOCÊ VENCEU!", 60, Color(1, 0.86, 0.45))
 	texto("O portal se abriu com o poder das 4 gemas.", 22)
 	texto("Pontuação final: %d" % Globals.pontos, 34)
+	texto("Desmaios: %d" % Globals.mortes, 22)
 	var denovo := botao("Jogar novamente", jogar_de_novo)
 	denovo.grab_focus()
 
