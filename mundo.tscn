@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://ilha_oeste.tscn" id="9_0oi55"]
 [ext_resource type="PackedScene" path="res://ligacoes.tscn" id="10_pij3u"]
 [ext_resource type="PackedScene" path="res://cavernas.tscn" id="11_0oi55"]
+[ext_resource type="PackedScene" uid="uid://4bkbn0ntax8f" path="res://jogo.tscn" id="12_0crsg"]
 [ext_resource type="PackedScene" path="res://geodos.tscn" id="12_57gmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32t5u"]
@@ -227,3 +228,5 @@ position = Vector2(3328, 288)
 [node name="cavernas" parent="." unique_id=1326782694 instance=ExtResource("11_0oi55")]
 
 [node name="geodos" parent="." unique_id=737181178 instance=ExtResource("12_57gmc")]
+
+[node name="jogo" parent="." unique_id=1624346621 instance=ExtResource("12_0crsg")]

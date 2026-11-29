@@ -4,6 +4,8 @@ signal gemas_atualizadas(total: int)
 signal vidas_atualizadas(total: int)
 signal pontos_atualizados(total: int)
 
+const TOTAL_GEMAS := 4
+
 var gemas := 0
 var vidas := 3
 var pontos := 0

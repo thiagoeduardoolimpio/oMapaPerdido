@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vitoria.gd" id="1_8wiqx"]
+
+[node name="vitoria" type="Control" unique_id=978716019]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_8wiqx")
