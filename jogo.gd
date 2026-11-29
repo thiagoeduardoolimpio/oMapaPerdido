@@ -1,13 +1,19 @@
 extends Node2D
 # Regras da partida.
 
+const Orc := preload("res://orc.gd")
 const Portal := preload("res://portal.gd")
+
+# ---- ajustes de dificuldade ----
+const CHANCE_ORC := 0.15
+const MAX_ORCS_POR_CAVERNA := 3
 
 # ---- posições na ilha central ----
 const POSICAO_PORTAL := Vector2(1344, 960)
 
 var jogador: CharacterBody2D
 var portal: Area2D
+var orcs: Array = []
 var venceu := false
 
 func _ready() -> void:
@@ -20,7 +26,29 @@ func _ready() -> void:
 	print("Portal criado em ", POSICAO_PORTAL)
 	portal.body_entered.connect(_ao_entrar_no_portal)
 
+	var geodos := get_parent().get_node_or_null("geodos")
+	if geodos:
+		geodos.geodo_quebrado.connect(_ao_quebrar_geodo)
+	else:
+		push_warning("Nó 'geodos' não encontrado no mundo.")
+
 	Globals.gemas_atualizadas.connect(_ao_ganhar_gema)
+
+func _ao_quebrar_geodo(posicao: Vector2, nome_caverna: String) -> void:
+	orcs = orcs.filter(func(o): return is_instance_valid(o))
+	var nesta_caverna := orcs.filter(func(o): return o.get_meta("caverna") == nome_caverna)
+	if nesta_caverna.size() < MAX_ORCS_POR_CAVERNA and randf() < CHANCE_ORC:
+		criar_orc(posicao + Vector2(0, -20), nome_caverna)
+
+func criar_orc(posicao: Vector2, nome_caverna: String) -> CharacterBody2D:
+	var orc: CharacterBody2D = Orc.new()
+	orc.jogador = jogador
+	orc.set_meta("caverna", nome_caverna)
+	orc.position = to_local(posicao)
+	add_child(orc)
+	orcs.append(orc)
+	avisar("Um orc saiu do geodo! Fuja!", 2.0)
+	return orc
 
 func _ao_ganhar_gema(total: int) -> void:
 	if total >= Globals.TOTAL_GEMAS:
