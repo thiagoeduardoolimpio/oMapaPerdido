@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cw3dbitqix137" path="res://scripts/player/jogador.gd" id="1_6ba58"]
 [ext_resource type="Texture2D" uid="uid://d0s0vbl6g07aq" path="res://assets/player/player-idle-96x96.png" id="2_otwa2"]
 [ext_resource type="Texture2D" uid="uid://cpurlk1jgup51" path="res://assets/player/player-walk-96x96.png" id="3_aou4a"]
-[ext_resource type="PackedScene" uid="uid://d1vrx3i2lohiu" path="res://gema.tscn" id="5_5ckkb"]
 [ext_resource type="PackedScene" path="res://ilha_central.tscn" id="6_2hh7m"]
 [ext_resource type="PackedScene" uid="uid://drj4ahf0nhxrg" path="res://hud.tscn" id="6_5ckkb"]
 [ext_resource type="PackedScene" path="res://ilha_leste.tscn" id="7_pfhxm"]
@@ -11,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://ilha_oeste.tscn" id="9_0oi55"]
 [ext_resource type="PackedScene" path="res://ligacoes.tscn" id="10_pij3u"]
 [ext_resource type="PackedScene" path="res://cavernas.tscn" id="11_0oi55"]
+[ext_resource type="PackedScene" path="res://geodos.tscn" id="12_57gmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32t5u"]
 size = Vector2(21, 42)
@@ -209,9 +209,6 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="gema" parent="." unique_id=1428413491 instance=ExtResource("5_5ckkb")]
-position = Vector2(1340, 290)
-
 [node name="hud" parent="." unique_id=18595931 instance=ExtResource("6_5ckkb")]
 
 [node name="ilha_central" parent="." unique_id=961928365 instance=ExtResource("6_2hh7m")]
@@ -228,3 +225,5 @@ position = Vector2(3328, 288)
 [node name="ligacoes" parent="." unique_id=1941018244 instance=ExtResource("10_pij3u")]
 
 [node name="cavernas" parent="." unique_id=1326782694 instance=ExtResource("11_0oi55")]
+
+[node name="geodos" parent="." unique_id=737181178 instance=ExtResource("12_57gmc")]
